@@ -330,13 +330,14 @@ const FANFEST = {
      Precios: dejalos vacíos ("") hasta el lanzamiento. Todo lo que esté escrito acá
      se puede ver en el código de la página publicada, aunque no aparezca en pantalla. */
   entradas: {
-    etapaActual: "preventa1",       // earlybird · preventa1 · preventa2 · preventa3
+    etapaActual: "preventa2",       // earlybird · preventa1 · preventa2 · preventa3
     mostrarPrecios: false,          // true = muestra la tabla con todas las etapas y sus precios
+    // titulo: opcional, reemplaza "Entradas <nombre>" en el botón principal
     // aviso: texto opcional que se suma al botón entre paréntesis, ej. "ÚLTIMOS" (vacío = no se muestra)
     etapas: [
       { id: "earlybird", nombre: "Early Bird",       precio: "$20.000", aviso: "ÚLTIMOS", nota: "Primeras 200 entradas · cupos limitados", online: true },
       { id: "preventa1", nombre: "PRIMERA PREVENTA", precio: "$25.000", nota: "", online: true },
-      { id: "preventa2", nombre: "Segunda preventa", precio: "",        nota: "", online: true },
+      { id: "preventa2", nombre: "SEGUNDA PREVENTA", titulo: "SEGUNDA PREVENTA DISPONIBLE", precio: "$28.000", nota: "", online: true },
       { id: "preventa3", nombre: "Tercera preventa", precio: "",        nota: "Precio final en puerta", online: true }
     ],
     online: { nombre: "WQRLD Pass", url: "https://app.wqrldpass.com/evento/QjN5U3JrYVBkekRNK3lxTWR1ODRNMktWM3NtcVg0R0tkSDhMeG1ZRjVwST0" },
@@ -372,18 +373,14 @@ const FANFEST = {
     nota: "El 5 y 6 de diciembre también podés comprar desde el celu en el predio."
   },
 
-  socialRun: {
-    titulo: "Inscripciones Social Run × Trezor",
-    sub: "4K · $25.000 · Incluye Fan Fest · inscribite por WhatsApp",
-    url: "https://wa.me/5492473519686?text=Hola%2C%20me%20comunico%20por%20la%20inscripci%C3%B3n%20a%20los%204k%20de%20la%20Social%20Run"
-  },
 
   disciplinas: {
-    titulo: "Inscripciones a otras disciplinas",
+    titulo: "Inscripciones a disciplinas",
     sub: "Elegí tu deporte y escribile al responsable",
     lista: [
       // contacto: solo el nombre (sin apellido) · whatsapp: solo números, 549 + característica + número
       // whatsapp vacío = se muestra "Próximamente"
+      { nombre: "Social Run 4K", contacto: "", whatsapp: "5492473519686" },
       { nombre: "Rugby",   contacto: "Nico",    whatsapp: "5492473445829" },
       { nombre: "Vóley",   contacto: "Ana",     whatsapp: "5492473469029" },
       { nombre: "Pádel",   contacto: "Seba",    whatsapp: "5492473403490" },
@@ -554,7 +551,7 @@ function render() {
   html += `<div class="desplegable entradas" data-desplegable>
     <button class="boton principal" type="button" aria-expanded="false" aria-controls="lista-entradas" ${evento("Abrir entradas")}>
       <span class="chip">${ico("entrada")}</span>
-      <span class="txt"><span class="titulo">Entradas ${esc(actual.nombre)}${/^\$/.test(actual.precio) ? ": " + esc(actual.precio) : ""}${actual.aviso ? " (" + esc(actual.aviso) + ")" : ""}</span>
+      <span class="txt"><span class="titulo">${esc(actual.titulo || "Entradas " + actual.nombre)}${/^\$/.test(actual.precio) ? ": " + esc(actual.precio) : ""}${actual.aviso ? " (" + esc(actual.aviso) + ")" : ""}</span>
         <span class="sub">${esc([modos ? modos.charAt(0).toUpperCase() + modos.slice(1) : "", actual.nota].filter(Boolean).join(" · "))}</span></span>
       ${ico("abajo", "ico flecha")}</button>
     <div class="panel" id="lista-entradas" hidden>
@@ -579,8 +576,6 @@ function render() {
     </section>`;
   }
 
-  html += boton({ url: F.socialRun.url,
-    icono: "correr", titulo: F.socialRun.titulo, sub: F.socialRun.sub, ev: "Inscripción Social Run" });
 
   html += `<div class="desplegable" id="desplegable" data-desplegable>
     <button class="boton" type="button" id="abrir-disciplinas" aria-expanded="false" aria-controls="lista-disciplinas" ${evento("Abrir disciplinas")}>
