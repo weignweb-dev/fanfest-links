@@ -244,6 +244,33 @@ a.foto-actual:focus-visible, .anios a:focus-visible { outline: 3px solid var(--a
 .anios .y { font-family: var(--display); font-weight: 800; font-size: 1.6rem; line-height: 1; }
 .anios .v { font-size: .72rem; font-weight: 600; display: flex; align-items: center; gap: 4px; opacity: .9; }
 .anios .v .ico { width: 12px; height: 12px; }
+/* ===== BARRA ONLINE: tarjeta destacada en azul del logo ===== */
+.barra { position: relative; overflow: hidden; isolation: isolate; border-radius: 20px; padding: 18px 16px 16px;
+  background: var(--azul); color: var(--blanco); display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 12px 28px rgba(21,18,63,.28); }
+.barra::before { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; z-index: -1;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255,61,152,.55), rgba(255,101,85,0) 70%); }
+.barra-cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.barra .ante { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .85; display: flex; align-items: center; gap: 6px; }
+.barra .ante .ico { width: 16px; height: 16px; color: var(--amarillo); }
+.barra h2 { margin: 4px 0 0; font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: .95; text-transform: uppercase; }
+.barra .off { flex: none; background: var(--amarillo); color: var(--azul); font-family: var(--display); font-weight: 800;
+  font-size: 1.3rem; line-height: 1; padding: 8px 12px; border-radius: 14px; text-align: center; transform: rotate(3deg); }
+.barra .off small { display: block; font-family: var(--texto); font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+.barra .bajada-b { margin: 0; font-size: .92rem; line-height: 1.4; opacity: .92; }
+.barra-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; counter-reset: paso; }
+.barra-pasos li { counter-increment: paso; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+  padding: 10px 8px; font-size: .78rem; font-weight: 600; line-height: 1.25; display: flex; flex-direction: column; gap: 6px; }
+.barra-pasos li::before { content: counter(paso); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--coral), var(--rosa)); font-size: .75rem; font-weight: 800; }
+.barra .cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px;
+  background: linear-gradient(100deg, var(--coral-fuerte), var(--rosa-fuerte)); color: var(--blanco); text-decoration: none;
+  font-weight: 800; font-size: 1.02rem; transition: transform .15s; }
+.barra .cta:hover { transform: translateY(-2px); }
+.barra .cta:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.barra .cta .ico { width: 18px; height: 18px; }
+.barra .nota-b { margin: -2px 0 0; font-size: .74rem; text-align: center; opacity: .75; }
+.barra .falta { color: var(--amarillo); }
 </style>
 </head>
 <body>
@@ -329,6 +356,24 @@ const FANFEST = {
     ]
   },
 
+  /* BARRA ONLINE: tragos con QR, sin fila en la caja. Va destacada debajo de Entradas.
+     mostrar: false = la sección no aparece. url con XXX = se ve "Falta link".
+     descuento vacío = no se muestra el sello amarillo. vigencia vacía = no se muestra. */
+  barra: {
+    mostrar: true,
+    antetitulo: "Barra Fan Fest",
+    titulo: "Barra online",
+    bajada: "Comprá tus tragos antes a precio anticipado y el día del evento vas directo al bartender con tu QR.",
+    descuento: "SIN FILA",          // sello amarillo (vacío = no se muestra)
+    detalleDescuento: "en la caja",
+    pasos: ["Comprá tus tragos online", "Te llega el QR", "Vas directo a la barra"],
+    boton: "Comprar tragos",
+    url: "https://fanfest.mandrakecasa.com.ar/",
+    vigencia: "",   // texto opcional, ej. "Precio anticipado hasta el 04/12"
+    nota: "El 5 y 6 de diciembre también podés comprar desde el celu en el predio."
+  },
+
+
   disciplinas: {
     titulo: "Inscripciones a disciplinas",
     sub: "Elegí tu deporte y escribile al responsable",
@@ -407,7 +452,9 @@ const ICONOS = {
   info:      '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
   tienda:    '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M10 20v-6h4v6"/>',
   flecha:    '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
-  abajo:     '<path d="m6 9 6 6 6-6"/>'
+  abajo:     '<path d="m6 9 6 6 6-6"/>',
+  trago:     '<path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M15 4l3-2"/>',
+  qr:        '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h-3"/><path d="M14 20v.01"/>'
 };
 const NOMBRES_RED = { instagram: "Instagram", whatsapp: "WhatsApp", tiktok: "TikTok", mapa: "Ubicación en Google Maps" };
 
@@ -516,6 +563,20 @@ function render() {
         : `<li class="a-confirmar">${ico("tienda")}<span>Punto de venta a confirmar</span></li>`).join("")}</ul></div>`).join("")}</div>
     </div></div>`;
 
+  const B = F.barra;
+  if (B && B.mostrar) {
+    html += `<section class="barra" id="barra" aria-labelledby="titulo-barra">
+      <div class="barra-cabeza"><div><span class="ante">${ico("trago")}${esc(B.antetitulo)}</span>
+        <h2 id="titulo-barra">${esc(B.titulo)}</h2></div>
+        ${B.descuento ? `<span class="off">${esc(B.descuento)}${B.detalleDescuento ? `<small>${esc(B.detalleDescuento)}</small>` : ""}</span>` : ""}</div>
+      <p class="bajada-b">${esc(B.bajada)}</p>
+      <ol class="barra-pasos">${B.pasos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
+      <a class="cta" href="${esc(B.url)}" target="_blank" rel="noopener" ${evento("Barra online: comprar")}>${ico("qr")}${esc(B.boton)}${marca(B.url)}</a>
+      ${[B.vigencia, B.nota].filter(Boolean).map((t) => `<p class="nota-b">${esc(t)}</p>`).join("")}
+    </section>`;
+  }
+
+
   html += `<div class="desplegable" id="desplegable" data-desplegable>
     <button class="boton" type="button" id="abrir-disciplinas" aria-expanded="false" aria-controls="lista-disciplinas" ${evento("Abrir disciplinas")}>
       <span class="chip">${ico("pelota")}</span>
@@ -576,6 +637,7 @@ function render() {
   const btn = document.getElementById("abrir-disciplinas");
   if (location.hash === "#disciplinas") btn.click();
   if (location.hash === "#entradas") document.querySelector(".entradas button").click();
+  if (location.hash === "#barra" && document.getElementById("barra")) document.getElementById("barra").scrollIntoView();
 }
 render();
 </script>
