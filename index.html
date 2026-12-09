@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fan Fest 2026</title>
-<meta name="description" content="Fan Fest 2026 · 5 y 6 de diciembre · Círculo Italiano, Colón. Entradas, inscripciones y ubicación.">
+<meta name="description" content="Fan Fest 2026 · 5 y 6 de diciembre · Círculo Italiano, Colón. Gracias por ser parte: fotos, after movie y lo que viene.">
 <!-- Vista previa al compartir el link en WhatsApp / Instagram -->
 <meta property="og:title" content="Fan Fest 2026 · 5 y 6 de diciembre">
-<meta property="og:description" content="2 días · 1 evento · 1 entrada. Música, deportes, pileta, amigos y fiesta. El verano empieza acá.">
+<meta property="og:description" content="Gracias por ser parte. Fotos de esta edición, after movie y nos vemos pronto.">
 <meta property="og:image" content="https://fanfest-info.netlify.app/img/og.jpg?v=2">
 <meta property="og:image:secure_url" content="https://fanfest-info.netlify.app/img/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
@@ -271,6 +271,50 @@ a.foto-actual:focus-visible, .anios a:focus-visible { outline: 3px solid var(--a
 .barra .cta .ico { width: 18px; height: 18px; }
 .barra .nota-b { margin: -2px 0 0; font-size: .74rem; text-align: center; opacity: .75; }
 .barra .falta { color: var(--amarillo); }
+/* ===== MODO POST-EVENTO ===== */
+.gracias { margin: 6px 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 11vw, 3.1rem);
+  line-height: .92; text-transform: uppercase; letter-spacing: -.005em; max-width: 12ch; text-wrap: balance;
+  background: linear-gradient(100deg, var(--coral-fuerte), var(--rosa-fuerte)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.post .bajada { font-family: var(--texto); font-weight: 600; font-stretch: normal; text-transform: none; font-size: 1.02rem; max-width: 32ch; }
+body.post .fila-social { display: none; }
+.seguinos { box-shadow: 0 8px 22px rgba(212,44,122,.22); }
+.seguinos .titulo { overflow-wrap: anywhere; }
+body.post .fotos { margin-top: 2px; }
+.aftermovie, .asi-fue { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.aftermovie h2, .asi-fue h2 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; line-height: 1; }
+.aftermovie h2 .ico, .asi-fue h2 .ico { width: 20px; height: 20px; color: var(--rosa); }
+.asi-fue h3 { margin: 4px 0 0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--azul-suave); }
+.am-video { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--azul); }
+.am-video.vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; width: min(100%, calc(78vh * 9 / 16)); }
+.am-video iframe, .am-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.am-pronto { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 16 / 9;
+  padding: 16px; border-radius: 18px; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none; background: var(--azul); }
+.am-pronto video, .am-pronto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) contrast(1.1); }
+.am-pronto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(21,18,63,.25), rgba(21,18,63,.9)); }
+.am-pronto .estado { position: absolute; top: 14px; right: 14px; font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.8); }
+.am-pronto .am-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -62%); width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; background: linear-gradient(135deg, var(--coral), var(--rosa)); box-shadow: 0 8px 22px rgba(212,44,122,.4); }
+.am-pronto .am-play .ico { width: 30px; height: 30px; stroke: none; }
+.am-pronto .am-play .ico circle { display: none; }
+.am-pronto .t { font-family: var(--display); font-weight: 800; font-size: 1.4rem; line-height: 1; text-transform: uppercase; }
+.am-pronto .s { font-size: .82rem; opacity: .9; }
+a.am-pronto:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.af-djs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.af-djs li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--azul); color: var(--blanco); }
+.af-djs .dia { font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--amarillo); }
+.af-djs .dj { font-family: var(--display); font-weight: 800; font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; }
+.af-disc { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.af-disc li { font-family: var(--ancha); font-weight: 900; font-stretch: 125%; font-size: .78rem; text-transform: uppercase; letter-spacing: .01em;
+  padding: 7px 12px; border-radius: 99px; background: var(--gris); border: 1.5px solid var(--linea); }
+.finalizada { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; margin-top: 8px; padding: 12px 16px; border-radius: 16px;
+  background: var(--gris); border: 1.5px dashed var(--linea); color: var(--azul-suave); cursor: default; }
+.finalizada .chip { filter: grayscale(1); opacity: .6; }
+.finalizada .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; opacity: .75; }
+.finalizada .titulo { font-weight: 700; font-size: 1rem; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.finalizada .sub { font-size: .8rem; }
+.finalizada .sello { flex: none; font-family: var(--display); font-weight: 800; font-size: .78rem; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase;
+  text-align: center; width: min-content; min-width: 76px; padding: 6px 8px; border: 2px solid var(--rosa-fuerte); color: var(--rosa-fuerte); border-radius: 8px; transform: rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) { .am-pronto video { display: none; } }
 </style>
 </head>
 <body>
@@ -283,6 +327,7 @@ a.foto-actual:focus-visible, .anios a:focus-visible { outline: 3px solid var(--a
   <header class="cabecera">
     <h1><img src="img/logo-azul.svg" alt=""><span class="oculto">Fan Fest 2026</span></h1>
     <div class="fecha" id="fecha"></div>
+    <p class="gracias" id="gracias" hidden></p>
     <p class="bajada" id="bajada"></p>
     <div class="pilares" id="pilares"></div>
   </header>
@@ -306,6 +351,49 @@ a.foto-actual:focus-visible, .anios a:focus-visible { outline: 3px solid var(--a
    Si un link todavía no está, dejalo con XXX y la página muestra "Falta link".
    ========================================================================== */
 const FANFEST = {
+  /* MODO DE LA PÁGINA
+     "postEvento" = el evento ya pasó: arriba el cierre ("Gracias por ser parte"), las fotos y el after movie;
+                    entradas, barra y puntos de venta quedan bloqueados con el sello "Edición finalizada";
+                    disciplinas y DJs se muestran como "Así fue" (sin links de inscripción).
+     "venta"      = la página de siempre, con entradas, barra, inscripciones y cuenta regresiva.
+     Para la próxima edición alcanza con volver a "venta" y actualizar fechas y links. */
+  modo: "postEvento",
+
+  cierre: {
+    fecha: "Edición 2026 · 5 y 6 de diciembre",   // chip amarillo, queda como recuerdo
+    titulo: "Gracias por ser parte",
+    bajada: "Gracias por acompañarnos. Nos vemos pronto 👀",
+    instagram: "Seguinos en Instagram",           // botón grande; usa el primer link de "redes"
+    instagramSub: "Ahí anunciamos lo que viene",
+    // Bloque gris con el sello. Sin links: la venta de esta edición terminó.
+    finalizada: {
+      sello: "Edición finalizada",
+      titulo: "Entradas y barra online",
+      sub: "La venta de Fan Fest 2026 terminó. ¡Gracias a todos los que compraron!"
+    },
+    pie: "Gracias por acompañarnos · Nos vemos pronto"
+  },
+
+  /* AFTER MOVIE
+     url vacía = se ve la tarjeta "Próximamente" con el video del drone de fondo.
+     Acepta: link de YouTube (normal o Shorts), Vimeo, Instagram (reel o post), archivo de Google Drive
+     (compartido como "Cualquier persona con el enlace") o un .mp4 subido a img/.
+     formato: "horizontal" (16:9) o "vertical" (9:16, para reels). */
+  aftermovie: {
+    titulo: "After movie Fan Fest 2026",
+    url: "",
+    formato: "horizontal"
+  },
+
+  /* ASÍ FUE: line up de la edición (solo para modo postEvento). Las disciplinas salen de "disciplinas.lista". */
+  asiFue: {
+    titulo: "Así fue Fan Fest 2026",
+    djs: [
+      { dia: "Sábado 5", nombre: "Ro Avetta FT Ale Tulliani" },
+      { dia: "Domingo 6", nombre: "Lau Lepanto" }
+    ]
+  },
+
   imagenes: {
     video:   "img/portada.mp4",   // video de portada (drone). Vacío = usa la foto
     portada: "img/portada.jpg",   // foto de portada; también se ve mientras carga el video
@@ -398,6 +486,7 @@ const FANFEST = {
   // Fotos: la tarjeta grande es la de este año (sin url = "Próximamente", sin clic).
   // anteriores: una tarjeta por edición, de la más nueva a la más vieja. imagen = foto de fondo (se ve en gris azulado).
   fotos: {
+    // Cuando esté el álbum de 2026, pegá el link en url (Drive, Google Fotos o Pixieset).
     actual: { anio: "2026", fecha: "5 y 6 DIC · 2026", url: "", imagen: "img/portada.jpg" },
     anteriores: [
       { anio: "2025", url: "https://drive.google.com/drive/folders/10LEV1tmMLVfuRoP3W8bTTU1cWIhBDkIy?usp=drive_link", imagen: "img/ig/4.jpg" },
@@ -454,6 +543,8 @@ const ICONOS = {
   flecha:    '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
   abajo:     '<path d="m6 9 6 6 6-6"/>',
   trago:     '<path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M15 4l3-2"/>',
+  play:      '<circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>',
+  estrella:  '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/>',
   qr:        '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h-3"/><path d="M14 20v.01"/>'
 };
 const NOMBRES_RED = { instagram: "Instagram", whatsapp: "WhatsApp", tiktok: "TikTok", mapa: "Ubicación en Google Maps" };
@@ -488,6 +579,80 @@ function imagen(contenedor, src, respaldo, alt) {
   img.src = src;
 }
 
+/* ===== MODO POST-EVENTO ===== */
+/* Convierte el link del after movie en un reproductor embebido. Devuelve "" si no lo reconoce. */
+function reproductor(url, titulo) {
+  if (!url) return "";
+  let m;
+  const marco = (src) => `<iframe src="${esc(src)}" title="${esc(titulo)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))) return marco(`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1`);
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return marco(`https://player.vimeo.com/video/${m[1]}`);
+  if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return marco(`https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`);
+  if ((m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/))) return marco(`https://drive.google.com/file/d/${m[1]}/preview`);
+  if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) return `<video src="${esc(url)}" controls playsinline preload="metadata" poster="${esc(FANFEST.imagenes.portada)}"></video>`;
+  return "";
+}
+
+function armarPostEvento(F, { seccionFotos, seccionIG, boton }) {
+  const C = F.cierre || {};
+  const red = (F.redes || [])[0];
+  let html = "";
+
+  // 1. Seguinos en Instagram: botón grande, arriba de todo
+  if (red && red.url) {
+    html += `<a class="boton principal seguinos" href="${esc(red.url)}" target="_blank" rel="noopener" ${evento("Post: seguinos en Instagram")}>
+      <span class="chip">${ico("instagram")}</span>
+      <span class="txt"><span class="titulo">${esc(C.instagram || "Seguinos en Instagram")}</span><span class="sub">${esc(["@" + (red.texto || ""), C.instagramSub].filter((t) => t && t !== "@").join(" · "))}</span></span>
+      ${ico("flecha", "ico flecha")}</a>`;
+  }
+
+  // 2. Fotos de esta edición (tarjeta grande + ediciones anteriores)
+  html += seccionFotos;
+
+  // 3. After movie
+  const AM = F.aftermovie;
+  if (AM) {
+    const vid = reproductor(AM.url, AM.titulo);
+    const vertical = AM.formato === "vertical";
+    html += `<section class="aftermovie" id="aftermovie" aria-labelledby="titulo-am">
+      <h2 id="titulo-am">${ico("play")}After movie</h2>
+      ${vid
+        ? `<div class="am-video${vertical ? " vertical" : ""}">${vid}</div>`
+        : AM.url
+        ? `<a class="am-pronto" href="${esc(AM.url)}" target="_blank" rel="noopener" ${evento("After movie")}>${F.imagenes.portada ? `<img src="${esc(F.imagenes.portada)}" alt="" loading="lazy">` : ""}<span class="am-play">${ico("play")}</span><span class="t">${esc(AM.titulo)}</span><span class="s">Miralo acá</span></a>`
+        : `<div class="am-pronto" aria-disabled="true">
+            ${F.imagenes.video ? `<video src="${esc(F.imagenes.video)}" poster="${esc(F.imagenes.portada)}" muted loop autoplay playsinline aria-hidden="true"></video>` : F.imagenes.portada ? `<img src="${esc(F.imagenes.portada)}" alt="" loading="lazy">` : ""}
+            <span class="estado">Próximamente</span>
+            <span class="am-play">${ico("play")}</span>
+            <span class="t">${esc(AM.titulo)}</span>
+            <span class="s">Lo estamos editando. Muy pronto acá y en Instagram.</span></div>`}
+    </section>`;
+  }
+
+  // 4. Así fue: line up + disciplinas, sin links de inscripción
+  const AF = F.asiFue || {};
+  const discs = (F.disciplinas && F.disciplinas.lista) || [];
+  html += `<section class="asi-fue" aria-labelledby="titulo-af">
+    <h2 id="titulo-af">${ico("estrella")}${esc(AF.titulo || "Así fue")}</h2>
+    ${(AF.djs || []).length ? `<h3>Line up</h3><ul class="af-djs">${AF.djs.map((d) => `<li><span class="dia">${esc(d.dia)}</span><span class="dj">${esc(d.nombre)}</span></li>`).join("")}</ul>` : ""}
+    ${discs.length ? `<h3>${discs.length} disciplinas</h3><ul class="af-disc">${discs.map((d) => `<li>${esc(d.nombre)}</li>`).join("")}</ul>` : ""}
+  </section>`;
+
+  // 5. Edición finalizada: entradas, puntos de venta y barra online bloqueados
+  const FI = C.finalizada;
+  if (FI) {
+    html += `<div class="finalizada" aria-disabled="true">
+      <span class="chip">${ico("entrada")}</span>
+      <span class="txt"><span class="titulo">${esc(FI.titulo)}</span><span class="sub">${esc(FI.sub)}</span></span>
+      <span class="sello">${esc(FI.sello)}</span></div>`;
+  }
+
+  // 6. Instagram (vista previa) y contacto
+  html += seccionIG;
+  html += boton({ url: F.info.url, icono: "info", titulo: F.info.titulo, sub: F.info.sub, ev: "Más info Instagram" });
+  return html;
+}
+
 function render() {
   const F = FANFEST;
   imagen("portada", F.imagenes.portada, ATARDECER, "Vista aérea del Círculo Italiano");
@@ -503,14 +668,20 @@ function render() {
   imagen("perfil", F.imagenes.perfil, LOGO, "Fan Fest");
   imagen("fondo", F.imagenes.fondo, "", "");
 
-  document.getElementById("fecha").textContent = F.fecha;
-  document.getElementById("bajada").textContent = F.bajada;
-  document.getElementById("pilares").textContent = F.pilares;
+  const post = F.modo === "postEvento";
+  const C = F.cierre || {};
+  document.body.classList.toggle("post", post);
+  document.getElementById("fecha").textContent = post ? C.fecha : F.fecha;
+  document.getElementById("bajada").textContent = post ? C.bajada : F.bajada;
+  document.getElementById("pilares").textContent = post ? "" : F.pilares;
   document.getElementById("hashtag").textContent = F.hashtag;
-  document.getElementById("pie").textContent = F.pie;
+  document.getElementById("pie").textContent = post && C.pie ? C.pie : F.pie;
+  const gracias = document.getElementById("gracias");
+  gracias.textContent = post ? C.titulo : "";
+  gracias.hidden = !post;
 
   const dias = Math.ceil((new Date(F.inicio) - new Date()) / 86400000);
-  document.getElementById("cuenta").innerHTML =
+  document.getElementById("cuenta").innerHTML = post ? "" :
     dias > 1 ? `Faltan <b>${dias} días</b>` : dias === 1 ? "<b>¡Es mañana!</b>" : dias > -2 ? "<b>¡Es hoy!</b>" : "";
 
   document.getElementById("redes").innerHTML = F.redes.filter((r) => r.url).map((r) =>
@@ -524,6 +695,7 @@ function render() {
       ${ico("flecha", "ico flecha")}</a>`;
 
   let html = "";
+  if (!post) {
   const E = F.entradas;
   const iActual = Math.max(0, E.etapas.findIndex((e) => e.id === E.etapaActual));
   const actual = E.etapas[iActual];
@@ -595,16 +767,18 @@ function render() {
   html += `<div class="mapa">
     ${F.ubicacion.mostrarMapa && F.ubicacion.embed ? `<iframe src="${esc(F.ubicacion.embed)}" loading="lazy" title="Mapa del Círculo Italiano, Colón" referrerpolicy="no-referrer-when-downgrade"></iframe>` : ""}
     ${boton({ url: F.ubicacion.url, icono: "mapa", titulo: F.ubicacion.titulo, sub: F.ubicacion.sub, ev: "Ubicación Google Maps" })}</div>`;
+  }
 
+  let seccionFotos = "", seccionIG = "";
   const FO = F.fotos;
   if (FO) {
     const A = FO.actual;
     const dentro = `${A.imagen ? `<img src="${esc(A.imagen)}" alt="" loading="lazy">` : ""}<span class="fecha">${esc(A.fecha)}</span>
       ${A.url ? "" : `<span class="estado">Próximamente</span>`}
       <span class="t">Fotos Fan Fest ${esc(A.anio)}</span>
-      <span class="s">${ico("camara")}${A.url ? "Buscate en el álbum" : "Buscate después del evento"}</span>`;
-    html += `<section class="fotos" aria-labelledby="titulo-fotos">
-      <h2 id="titulo-fotos">${ico("camara")}Fotos</h2>
+      <span class="s">${ico("camara")}${A.url ? "Buscate en el álbum" : post ? "Estamos terminando de editarlas" : "Buscate después del evento"}</span>`;
+    seccionFotos = `<section class="fotos" id="fotos" aria-labelledby="titulo-fotos">
+      <h2 id="titulo-fotos">${ico("camara")}${post ? "Fotos de esta edición" : "Fotos"}</h2>
       ${A.url ? `<a class="foto-actual" href="${esc(A.url)}" target="_blank" rel="noopener" ${evento("Fotos " + A.anio)}>${dentro}</a>` : `<div class="foto-actual" aria-disabled="true">${dentro}</div>`}
       <h3>Ediciones anteriores</h3>
       <ul class="anios">${FO.anteriores.filter((f) => f.url).map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener" ${evento("Fotos " + f.anio)}>
@@ -614,7 +788,7 @@ function render() {
 
   const IG = F.instagram;
   if (IG && IG.publicaciones.length) {
-    html += `<section class="ig" aria-labelledby="titulo-ig">
+    seccionIG = `<section class="ig" aria-labelledby="titulo-ig">
       <div class="ig-cabeza"><h2 id="titulo-ig">${ico("instagram")}@${esc(IG.usuario)}</h2>
         <a href="${esc(IG.perfil)}" target="_blank" rel="noopener" ${evento("Instagram: ver perfil")}>Ver perfil</a></div>
       <ul class="ig-grilla">${IG.publicaciones.map((pub, i) => `<li><a href="${esc(pub.url || IG.perfil)}" target="_blank" rel="noopener" ${evento("Instagram: publicación " + (i + 1))}>
@@ -622,6 +796,8 @@ function render() {
     </section>`;
   }
 
+  if (post) html = armarPostEvento(F, { seccionFotos, seccionIG, boton });
+  else html += seccionFotos + seccionIG;
   document.getElementById("botones").innerHTML = html;
 
   document.querySelectorAll("[data-desplegable]").forEach((caja) => {
@@ -635,8 +811,9 @@ function render() {
   });
   // Links directos con un desplegable abierto: tupagina/#disciplinas o tupagina/#entradas
   const btn = document.getElementById("abrir-disciplinas");
-  if (location.hash === "#disciplinas") btn.click();
-  if (location.hash === "#entradas") document.querySelector(".entradas button").click();
+  if (location.hash === "#disciplinas" && btn) btn.click();
+  if (location.hash === "#entradas" && document.querySelector(".entradas button")) document.querySelector(".entradas button").click();
+  ["#fotos", "#aftermovie"].forEach((h) => { if (location.hash === h && document.querySelector(h)) document.querySelector(h).scrollIntoView(); });
   if (location.hash === "#barra" && document.getElementById("barra")) document.getElementById("barra").scrollIntoView();
 }
 render();
