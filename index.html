@@ -288,7 +288,7 @@ body.post .fotos { margin-top: 2px; }
 .am-video.vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; width: min(100%, calc(78vh * 9 / 16)); }
 .am-video:not(.insta) iframe, .am-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 /* Instagram: la cabecera del embed mide 54px; se recorta para que quede solo el video (16:9) */
-.am-video.insta { aspect-ratio: 16 / 9; }
+.am-video.insta { aspect-ratio: 16 / 9; border-radius: 0; }
 .am-video .ig-recorte { position: absolute; inset: 0; overflow: hidden; }
 .am-video .ig-recorte iframe { position: absolute; top: -55px; left: -1px; width: calc(100% + 2px); height: calc(100% + 400px); border: 0; }
 .am-pronto { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 16 / 9;
