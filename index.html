@@ -287,6 +287,10 @@ body.post .fotos { margin-top: 2px; }
 .am-video { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--azul); }
 .am-video.vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; width: min(100%, calc(78vh * 9 / 16)); }
 .am-video iframe, .am-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.am-video.insta { aspect-ratio: auto; background: transparent; border-radius: 0; overflow: visible; display: flex; justify-content: center; }
+.am-video.insta .instagram-media { margin: 0 !important; width: 100% !important; min-width: 0 !important; max-width: 540px !important; border-radius: 18px !important; }
+.am-video.insta iframe { position: static; }
+.am-video.insta > blockquote a { display: block; padding: 18px; text-align: center; color: var(--rosa-fuerte); font-weight: 700; }
 .am-pronto { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 16 / 9;
   padding: 16px; border-radius: 18px; overflow: hidden; isolation: isolate; color: #fff; text-decoration: none; background: var(--azul); }
 .am-pronto video, .am-pronto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) contrast(1.1); }
@@ -381,8 +385,8 @@ const FANFEST = {
      formato: "horizontal" (16:9) o "vertical" (9:16, para reels). */
   aftermovie: {
     titulo: "After movie Fan Fest 2026",
-    url: "",
-    formato: "horizontal"
+    url: "https://www.instagram.com/p/Dg03wVEB43X/",
+    formato: "vertical"
   },
 
   /* ASÍ FUE: line up de la edición (solo para modo postEvento). Las disciplinas salen de "disciplinas.lista". */
@@ -587,7 +591,11 @@ function reproductor(url, titulo) {
   const marco = (src) => `<iframe src="${esc(src)}" title="${esc(titulo)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))) return marco(`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1`);
   if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return marco(`https://player.vimeo.com/video/${m[1]}`);
-  if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return marco(`https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`);
+  // Instagram: se usa el embed oficial (embed.js), que ajusta solo el alto del posteo.
+  if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) {
+    const link = `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/`;
+    return `<blockquote class="instagram-media" data-instgrm-permalink="${esc(link)}?utm_source=ig_embed" data-instgrm-version="14"><a href="${esc(link)}" target="_blank" rel="noopener">Ver el video en Instagram</a></blockquote>`;
+  }
   if ((m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/))) return marco(`https://drive.google.com/file/d/${m[1]}/preview`);
   if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) return `<video src="${esc(url)}" controls playsinline preload="metadata" poster="${esc(FANFEST.imagenes.portada)}"></video>`;
   return "";
@@ -617,7 +625,7 @@ function armarPostEvento(F, { seccionFotos, seccionIG, boton }) {
     html += `<section class="aftermovie" id="aftermovie" aria-labelledby="titulo-am">
       <h2 id="titulo-am">${ico("play")}After movie</h2>
       ${vid
-        ? `<div class="am-video${vertical ? " vertical" : ""}">${vid}</div>`
+        ? `<div class="am-video${/instagram-media/.test(vid) ? " insta" : vertical ? " vertical" : ""}">${vid}</div>`
         : AM.url
         ? `<a class="am-pronto" href="${esc(AM.url)}" target="_blank" rel="noopener" ${evento("After movie")}>${F.imagenes.portada ? `<img src="${esc(F.imagenes.portada)}" alt="" loading="lazy">` : ""}<span class="am-play">${ico("play")}</span><span class="t">${esc(AM.titulo)}</span><span class="s">Miralo acá</span></a>`
         : `<div class="am-pronto" aria-disabled="true">
@@ -799,6 +807,12 @@ function render() {
   if (post) html = armarPostEvento(F, { seccionFotos, seccionIG, boton });
   else html += seccionFotos + seccionIG;
   document.getElementById("botones").innerHTML = html;
+  if (document.querySelector(".instagram-media")) {
+    const js = document.createElement("script");
+    js.async = true; js.src = "https://www.instagram.com/embed.js";
+    js.onload = () => window.instgrm && window.instgrm.Embeds.process();
+    document.body.appendChild(js);
+  }
 
   document.querySelectorAll("[data-desplegable]").forEach((caja) => {
     const btn = caja.querySelector("button");

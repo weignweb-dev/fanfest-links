@@ -22,7 +22,7 @@ Reemplazo propio de Linktree: sin publicidad, sin límite de botones, con fotos,
 
 - `modo: "postEvento"` muestra el cierre: "Gracias por ser parte", botón grande "Seguinos en Instagram", fotos de esta edición (arriba), after movie, "Así fue" (line up y disciplinas, sin links de inscripción) y un bloque gris con el sello "Edición finalizada" en lugar de entradas, puntos de venta y barra online. No hay cuenta regresiva ni mapa.
 - Fotos 2026: pegar el link del álbum en `fotos.actual.url` y la tarjeta pasa sola a "Buscate en el álbum".
-- After movie: pegar el link en `aftermovie.url` (YouTube, Shorts, Vimeo, reel o post de Instagram, archivo de Drive compartido con el enlace, o un .mp4 en `img/`). Para un reel vertical, `formato: "vertical"`. Sin link se ve la tarjeta "Próximamente" con el video del drone.
+- After movie: pegar el link en `aftermovie.url` (YouTube, Shorts, Vimeo, reel o post de Instagram con su embed oficial, que se ajusta solo, archivo de Drive compartido con el enlace, o un .mp4 en `img/`). Para un reel vertical, `formato: "vertical"`. Sin link se ve la tarjeta "Próximamente" con el video del drone.
 - Textos del cierre en `cierre`; line up en `asiFue.djs`.
 - Links directos: `tupagina/#fotos` y `tupagina/#aftermovie`.
 - Para la próxima edición: volver a `modo: "venta"` y actualizar fechas, etapas y links. Todo lo de venta quedó guardado en la configuración.
